@@ -1,141 +1,93 @@
 document.addEventListener("DOMContentLoaded", () => {
+  document.getElementById("forecastBtn").addEventListener("click", getForecast);
 
-    document
-        .getElementById("forecastBtn")
-        .addEventListener(
-            "click",
-            getForecast
-        );
+  document
+    .getElementById("forecastLocationBtn")
+    .addEventListener("click", getLocationForecast);
 
-    document
-        .getElementById("forecastLocationBtn")
-        .addEventListener(
-            "click",
-            getLocationForecast
-        );
-
-    document
-        .getElementById("forecastCity")
-        .addEventListener(
-            "keypress",
-            function(event){
-
-                if(event.key==="Enter"){
-                    getForecast();
-                }
-            }
-        );
-
-        document
+  document
     .getElementById("forecastCity")
-    .addEventListener(
-        "input",
-        fetchForecastSuggestions
-    );
+    .addEventListener("input", fetchForecastSuggestions);
+
+  document
+    .getElementById("forecastCity")
+    .addEventListener("keydown", function (event) {
+      if (event.key === "Enter") {
+        getForecast();
+
+        document.getElementById("forecastSuggestions").innerHTML = "";
+      }
+    });
 });
 
-async function getForecast(){
+async function getForecast() {
+  const city = document.getElementById("forecastCity").value;
 
-    const city =
-        document.getElementById(
-            "forecastCity"
-        ).value;
+  if (city.trim() === "") {
+    alert("Enter city name");
 
-    if(city.trim()===""){
+    return;
+  }
 
-        alert("Enter city name");
+  try {
+    const response = await fetch(`/api/forecast?city=${city}`);
 
-        return;
-    }
+    const data = await response.json();
 
-    try{
+    renderForecast(data);
+  } catch (error) {
+    console.error(error);
 
-        const response =
-            await fetch(
-                `/api/forecast?city=${city}`
-            );
+    alert("Failed to load forecast");
+  }
+}
 
-        const data =
-            await response.json();
+async function getLocationForecast() {
+  if (!navigator.geolocation) {
+    alert("Geolocation not supported");
+
+    return;
+  }
+
+  navigator.geolocation.getCurrentPosition(
+    async (position) => {
+      const lat = position.coords.latitude;
+
+      const lon = position.coords.longitude;
+
+      try {
+        const response = await fetch(`/api/forecast?city=${lat},${lon}`);
+
+        const data = await response.json();
 
         renderForecast(data);
-
-    }catch(error){
-
+      } catch (error) {
         console.error(error);
 
         alert("Failed to load forecast");
-    }
+      }
+    },
+
+    () => {
+      alert("Location permission denied");
+    },
+  );
 }
 
-async function getLocationForecast(){
+function renderForecast(data) {
+  const days = data.forecast.forecastday;
 
-    if(!navigator.geolocation){
+  let html = "";
 
-        alert("Geolocation not supported");
-
-        return;
-    }
-
-    navigator.geolocation.getCurrentPosition(
-
-        async(position)=>{
-
-            const lat =
-                position.coords.latitude;
-
-            const lon =
-                position.coords.longitude;
-
-            try{
-
-                const response =
-                    await fetch(
-                        `/api/forecast?city=${lat},${lon}`
-                    );
-
-                const data =
-                    await response.json();
-
-                renderForecast(data);
-
-            }catch(error){
-
-                console.error(error);
-
-                alert("Failed to load forecast");
-            }
-        },
-
-        ()=>{
-
-            alert(
-                "Location permission denied"
-            );
-        }
-    );
-}
-
-function renderForecast(data){
-
-    const days =
-        data.forecast.forecastday;
-
-    let html = "";
-
-    days.forEach(day => {
-
-        html += `
-
+  days.forEach((day) => {
+    html += `
         <div class="forecast-card">
 
-            <h3>
-                ${day.date}
-            </h3>
+            <h3>${day.date}</h3>
 
             <img
                 src="https:${day.day.condition.icon}"
-                alt="weather">
+                alt="Weather Icon">
 
             <h2>
                 ${day.day.condition.text}
@@ -168,46 +120,29 @@ function renderForecast(data){
 
         </div>
         `;
-    });
+  });
 
-    document
-        .getElementById(
-            "forecastContainer"
-        )
-        .innerHTML = html;
+  document.getElementById("forecastContainer").innerHTML = html;
 }
 
 async function fetchForecastSuggestions() {
+  const query = document.getElementById("forecastCity").value;
 
-    const query =
-        document.getElementById(
-            "forecastCity"
-        ).value;
+  if (query.length < 2) {
+    document.getElementById("forecastSuggestions").innerHTML = "";
 
-    if(query.length < 2){
+    return;
+  }
 
-        document.getElementById(
-            "forecastSuggestions"
-        ).innerHTML = "";
+  try {
+    const response = await fetch(`/api/suggestions?query=${query}`);
 
-        return;
-    }
+    const cities = await response.json();
 
-    try{
+    let html = "";
 
-        const response =
-            await fetch(
-                `/api/suggestions?query=${query}`
-            );
-
-        const cities =
-            await response.json();
-
-        let html = "";
-
-        cities.slice(0,5).forEach(city => {
-
-            html += `
+    cities.slice(0, 5).forEach((city) => {
+      html += `
                 <div
                     class="suggestion-item"
                     onclick="selectForecastCity('${city.name}')">
@@ -217,28 +152,19 @@ async function fetchForecastSuggestions() {
                     ${city.country}
 
                 </div>
-            `;
-        });
+                `;
+    });
 
-        document.getElementById(
-            "forecastSuggestions"
-        ).innerHTML = html;
-
-    }catch(error){
-
-        console.error(error);
-    }
+    document.getElementById("forecastSuggestions").innerHTML = html;
+  } catch (error) {
+    console.error(error);
+  }
 }
 
-function selectForecastCity(city){
+function selectForecastCity(city) {
+  document.getElementById("forecastCity").value = city;
 
-    document.getElementById(
-        "forecastCity"
-    ).value = city;
+  document.getElementById("forecastSuggestions").innerHTML = "";
 
-    document.getElementById(
-        "forecastSuggestions"
-    ).innerHTML = "";
-
-    getForecast();
+  getForecast();
 }

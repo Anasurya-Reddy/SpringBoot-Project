@@ -716,31 +716,25 @@ body{
 
 .suggestion-item{
 
-    background:
-        rgba(255,255,255,0.12);
+    background:white;
 
-    backdrop-filter:
-        blur(10px);
+    color:#111827;
 
-    padding:10px;
+    padding:12px;
 
     cursor:pointer;
 
     border-bottom:
-        1px solid rgba(
-            255,
-            255,
-            255,
-            0.1
-        );
+        1px solid #e5e7eb;
 
     transition:0.2s;
 }
 
 .suggestion-item:hover{
 
-    background:
-        rgba(255,255,255,0.20);
+    background:#dbeafe;
+
+    color:#1e3a8a;
 }
 
 .weather-main{
@@ -888,4 +882,9 @@ body{
 .suggestion-item:hover{
 
     background:#f3f4f6;
+}
+
+.weather-card{
+
+    min-height:500px;
 }

@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Weather & Mood Booster</title>
+    <title>WeatherUpdate</title>
 
     <link rel="stylesheet" href="css/site.css" />
 
@@ -18,28 +18,18 @@
   <body>
     <div class="container">
       <nav class="navbar">
+        <div class="nav-links">
+          <a href="index.html">🏠 Home</a>
 
-    <div class="nav-links">
+          <a href="forecast.html">📅 Forecast Weather</a>
+        </div>
+      </nav>
 
-        <a href="index.html">🏠 Home</a>
+      <header class="hero">
+        <h1>☀️ WeatherUpdate</h1>
 
-        <a href="forecast.html">📅 Forecast Weather</a>
-
-    </div>
-
-</nav>
-
-<header class="hero">
-
-    <h1>☀️ WeatherUpdate</h1>
-
-    <p>
-        Live Weather • Daily Inspiration • Random Fun
-    </p>
-
-</header>
-
-      <!-- Mood Booster First -->
+        <p>Live Weather • Daily Inspiration • Random Fun</p>
+      </header>
 
       <section class="quote-card">
         <div class="quote-header">
@@ -59,30 +49,21 @@
         </div>
 
         <div class="search-section">
+          <input type="text" id="cityInput" placeholder="Search city..." />
 
-    <input
-        type="text"
-        id="cityInput"
-        placeholder="Search city..."
-    >
+          <button id="searchBtn">Search</button>
 
-    <button id="searchBtn">
-        Search
-    </button>
+          <button id="locationBtn">📍 My Location</button>
+        </div>
 
-    <button id="locationBtn">
-        📍 My Location
-    </button>
-
-</div>
-
-<div id="suggestions"></div>
+        <div id="suggestions"></div>
         <div class="weather-main">
           <img
-    id="weatherIcon"
-    src=""
-    alt="Weather Icon"
-    style="display:none" />
+            id="weatherIcon"
+            src=""
+            alt="Weather Icon"
+            style="display: none"
+          />
 
           <div class="weather-temp" id="temperature">--</div>
 
