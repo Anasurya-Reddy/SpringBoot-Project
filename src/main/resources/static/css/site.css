@@ -1,0 +1,123 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: linear-gradient(135deg, #74b9ff, #0984e3);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.container {
+    width: 100%;
+    max-width: 800px;
+}
+
+header {
+    text-align: center;
+    color: white;
+    margin-bottom: 30px;
+}
+
+header h1 {
+    margin-bottom: 10px;
+    font-size: 2.5rem;
+}
+
+header p {
+    font-size: 1rem;
+}
+
+.search-section {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 25px;
+}
+
+.search-section input {
+    flex: 1;
+    padding: 14px;
+    border: none;
+    border-radius: 10px;
+    font-size: 16px;
+    outline: none;
+}
+
+.search-section button {
+    padding: 14px 20px;
+    border: none;
+    border-radius: 10px;
+    background-color: #2d3436;
+    color: white;
+    cursor: pointer;
+    font-size: 15px;
+    transition: 0.3s;
+}
+
+.search-section button:hover {
+    transform: translateY(-2px);
+}
+
+.weather-card,
+.quote-card {
+    background: white;
+    border-radius: 15px;
+    padding: 25px;
+    margin-bottom: 20px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+.weather-card h2,
+.quote-card h2 {
+    margin-bottom: 15px;
+    color: #2d3436;
+}
+
+.weather-card p {
+    margin: 10px 0;
+    font-size: 17px;
+}
+
+.quote-card p {
+    font-size: 18px;
+    line-height: 1.6;
+    margin-bottom: 20px;
+    color: #444;
+}
+
+.quote-card button {
+    padding: 12px 20px;
+    border: none;
+    border-radius: 10px;
+    background-color: #00b894;
+    color: white;
+    cursor: pointer;
+    font-size: 15px;
+    transition: 0.3s;
+}
+
+.quote-card button:hover {
+    transform: translateY(-2px);
+}
+
+@media (max-width: 600px) {
+
+    .search-section {
+        flex-direction: column;
+    }
+
+    header h1 {
+        font-size: 2rem;
+    }
+
+    .weather-card,
+    .quote-card {
+        padding: 20px;
+    }
+}
