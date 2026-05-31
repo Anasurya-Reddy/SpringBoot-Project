@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Forecast</title>
+
+    <link rel="stylesheet" href="css/site.css" />
+  </head>
+  <body>
+    <div class="container">
+      <nav class="navbar">
+        <div class="nav-links">
+          <a href="index.html">🏠 Home</a>
+
+          <a href="forecast.html">📅 Forecast Weather</a>
+        </div>
+      </nav>
+
+      <section class="weather-card">
+        <h2>📅 3 Day Forecast</h2>
+
+        <div class="search-section">
+          <div class="forecast-search-wrapper">
+            <input type="text" id="forecastCity" placeholder="Search city" />
+
+            <div id="forecastSuggestions" class="suggestions-box"></div>
+          </div>
+
+          <button id="forecastBtn">Search</button>
+
+          <button id="forecastLocationBtn">📍 My Location</button>
+        </div>
+
+        <div id="forecastContainer"></div>
+
+        <div id="forecastContainer"></div>
+      </section>
+    </div>
+
+    <script src="js/forecast.js"></script>
+  </body>
+</html>

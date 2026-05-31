@@ -12,6 +12,9 @@ public class WeatherService {
     @Value("${weather.api.key}")
     private String apiKey;
 
+    private final RestTemplate restTemplate =
+            new RestTemplate();
+
     public Map<String, Object> getWeather(String city) {
 
         String url =
@@ -20,11 +23,38 @@ public class WeatherService {
                         + "&q="
                         + city;
 
-        RestTemplate restTemplate = new RestTemplate();
+        return restTemplate.getForObject(
+                url,
+                Map.class
+        );
+    }
+
+    public Map<String, Object> getForecast(String city) {
+
+        String url =
+                "https://api.weatherapi.com/v1/forecast.json?key="
+                        + apiKey
+                        + "&q="
+                        + city
+                        + "&days=3";
 
         return restTemplate.getForObject(
                 url,
                 Map.class
         );
     }
+
+    public Object getSuggestions(String query) {
+
+    String url =
+            "https://api.weatherapi.com/v1/search.json?key="
+                    + apiKey
+                    + "&q="
+                    + query;
+
+    return restTemplate.getForObject(
+            url,
+            Object.class
+    );
+}
 }

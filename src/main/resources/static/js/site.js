@@ -1,186 +1,304 @@
 document.addEventListener("DOMContentLoaded", () => {
-  const searchBtn = document.getElementById("searchBtn");
 
-  const surpriseBtn = document.getElementById("surpriseBtn");
+    const searchBtn =
+        document.getElementById("searchBtn");
 
-  const cityInput = document.getElementById("cityInput");
+    const surpriseBtn =
+        document.getElementById("surpriseBtn");
 
-  const locationBtn = document.getElementById("locationBtn");
+    const cityInput =
+        document.getElementById("cityInput");
 
-  locationBtn.addEventListener("click", getCurrentLocationWeather);
+    const locationBtn =
+        document.getElementById("locationBtn");
 
-  searchBtn.addEventListener("click", getWeather);
+    locationBtn.addEventListener(
+        "click",
+        getCurrentLocationWeather
+    );
 
-  surpriseBtn.addEventListener("click", getRandomContent);
+    searchBtn.addEventListener(
+        "click",
+        getWeather
+    );
 
-  cityInput.addEventListener("keypress", function (event) {
-    if (event.key === "Enter") {
-      getWeather();
-    }
-  });
+    surpriseBtn.addEventListener(
+        "click",
+        getRandomContent
+    );
 
-  getRandomContent();
+    cityInput.addEventListener(
+        "input",
+        fetchSuggestions
+    );
+
+    cityInput.addEventListener(
+        "keypress",
+        function(event) {
+
+            if(event.key === "Enter") {
+
+                getWeather();
+
+                document.getElementById(
+                    "suggestions"
+                ).innerHTML = "";
+            }
+        }
+    );
+
+    getRandomContent();
 });
 
 async function getWeather() {
-  const city = document.getElementById("cityInput").value;
 
-  if (city.trim() === "") {
-    alert("Please enter a city name");
-    return;
-  }
+    const city =
+        document.getElementById(
+            "cityInput"
+        ).value;
 
-  try {
-    const response = await fetch(`/api/weather?city=${city}`);
+    if(city.trim() === "") {
 
-    const data = await response.json();
+        alert(
+            "Please enter a city name"
+        );
 
-    document.getElementById("cityName").textContent = data.city;
+        return;
+    }
 
-    document.getElementById("temperature").textContent = data.temperature;
+    try {
 
-    document.getElementById("condition").textContent =
-      getWeatherEmoji(data.condition) + " " + data.condition;
+        const response =
+            await fetch(
+                `/api/weather?city=${city}`
+            );
 
-    document.getElementById("humidity").textContent = data.humidity;
+        const data =
+            await response.json();
 
-    document.getElementById("windSpeed").textContent = data.windSpeed;
+        document.getElementById(
+            "cityName"
+        ).textContent =
+            data.city;
 
-    document.getElementById("weatherIcon").src = "https:" + data.icon;
+        document.getElementById(
+            "temperature"
+        ).textContent =
+            data.temperature;
 
-    applyWeatherCardTheme(data.condition);
+        document.getElementById(
+            "condition"
+        ).textContent =
+            getWeatherEmoji(
+                data.condition
+            ) +
+            " " +
+            data.condition;
 
-    document.querySelector(".weather-card").scrollIntoView({
-      behavior: "smooth",
-      block: "center",
-    });
+        document.getElementById(
+            "humidity"
+        ).textContent =
+            data.humidity;
 
-    document.querySelector(".weather-card").classList.add("weather-loaded");
+        document.getElementById(
+            "windSpeed"
+        ).textContent =
+            data.windSpeed;
 
-    setTimeout(() => {
-      document
-        .querySelector(".weather-card")
-        .classList.remove("weather-loaded");
-    }, 800);
-  } catch (error) {
-    console.error(error);
+        const weatherIcon =
+    document.getElementById("weatherIcon");
 
-    alert("Failed to fetch weather data.");
-  }
+weatherIcon.src =
+    "https:" + data.icon;
+
+weatherIcon.style.display =
+    "block";
+
+        document.getElementById(
+            "lastUpdated"
+        ).textContent =
+            data.lastUpdated;
+
+        applyWeatherCardTheme(
+            data.condition
+        );
+
+        document.getElementById(
+            "suggestions"
+        ).innerHTML = "";
+
+        document.querySelector(
+            ".weather-card"
+        ).scrollIntoView({
+
+            behavior: "smooth",
+
+            block: "center"
+        });
+
+    }
+    catch(error) {
+
+        console.error(error);
+
+        alert(
+            "Failed to fetch weather data."
+        );
+    }
 }
 
 function applyWeatherCardTheme(condition) {
-  condition = condition.toLowerCase();
 
-  const weatherCard = document.querySelector(".weather-card");
+    condition =
+        condition.toLowerCase();
 
-  weatherCard.classList.remove(
-    "weather-sunny",
-    "weather-cloudy",
-    "weather-rainy",
-    "weather-storm",
-  );
+    const weatherCard =
+        document.querySelector(
+            ".weather-card"
+        );
 
-  if (condition.includes("sun") || condition.includes("clear")) {
-    weatherCard.classList.add("weather-sunny");
-  } else if (
-    condition.includes("rain") ||
-    condition.includes("drizzle") ||
-    condition.includes("mist")
-  ) {
-    weatherCard.classList.add("weather-rainy");
-  } else if (condition.includes("storm") || condition.includes("thunder")) {
-    weatherCard.classList.add("weather-storm");
-  } else {
-    weatherCard.classList.add("weather-cloudy");
-  }
-}
+    weatherCard.classList.remove(
+        "weather-sunny",
+        "weather-cloudy",
+        "weather-rainy",
+        "weather-storm"
+    );
 
-function applyWeatherTheme(condition) {
-  condition = condition.toLowerCase();
+    if(
+        condition.includes("sun") ||
+        condition.includes("clear")
+    ) {
 
-  const body = document.body;
+        weatherCard.classList.add(
+            "weather-sunny"
+        );
 
-  body.classList.remove(
-    "theme-sunny",
-    "theme-cloudy",
-    "theme-rainy",
-    "theme-storm",
-  );
+    } else if (
 
-  if (condition.includes("sun") || condition.includes("clear")) {
-    body.classList.add("theme-sunny");
-  } else if (
-    condition.includes("rain") ||
-    condition.includes("drizzle") ||
-    condition.includes("mist")
-  ) {
-    body.classList.add("theme-rainy");
-  } else if (condition.includes("storm") || condition.includes("thunder")) {
-    body.classList.add("theme-storm");
-  } else {
-    body.classList.add("theme-cloudy");
-  }
+        condition.includes("rain") ||
+        condition.includes("drizzle") ||
+        condition.includes("mist")
+
+    ) {
+
+        weatherCard.classList.add(
+            "weather-rainy"
+        );
+
+    } else if (
+
+        condition.includes("storm") ||
+        condition.includes("thunder")
+
+    ) {
+
+        weatherCard.classList.add(
+            "weather-storm"
+        );
+
+    } else {
+
+        weatherCard.classList.add(
+            "weather-cloudy"
+        );
+    }
 }
 
 function getWeatherEmoji(condition) {
-  condition = condition.toLowerCase();
 
-  if (condition.includes("sun") || condition.includes("clear")) {
-    return "☀️";
-  }
+    condition =
+        condition.toLowerCase();
 
-  if (condition.includes("rain")) {
-    return "🌧️";
-  }
+    if(
+        condition.includes("sun") ||
+        condition.includes("clear")
+    ) {
+        return "☀️";
+    }
 
-  if (condition.includes("cloud")) {
-    return "☁️";
-  }
+    if(
+        condition.includes("rain")
+    ) {
+        return "🌧️";
+    }
 
-  if (condition.includes("storm")) {
-    return "⛈️";
-  }
+    if(
+        condition.includes("cloud")
+    ) {
+        return "☁️";
+    }
 
-  return "🌤️";
+    if(
+        condition.includes("storm")
+    ) {
+        return "⛈️";
+    }
+
+    return "🌤️";
 }
 
 async function getQuote() {
-  const response = await fetch("/api/quote");
 
-  return await response.text();
+    const response =
+        await fetch("/api/quote");
+
+    return await response.text();
 }
 
 async function getJoke() {
-  const response = await fetch("/api/joke");
 
-  return await response.text();
+    const response =
+        await fetch("/api/joke");
+
+    return await response.text();
 }
 
 async function getRandomContent() {
-  try {
-    const randomChoice = Math.random() < 0.5 ? "quote" : "joke";
 
-    let content;
+    try {
 
-    if (randomChoice === "quote") {
-      content = await getQuote();
-    } else {
-      content = await getJoke();
+        const randomChoice =
+            Math.random() < 0.5
+                ? "quote"
+                : "joke";
+
+        let content;
+
+        if(
+            randomChoice === "quote"
+        ) {
+
+            content =
+                await getQuote();
+
+        } else {
+
+            content =
+                await getJoke();
+        }
+
+        document.getElementById(
+            "quoteText"
+        ).textContent =
+            content;
+
     }
+    catch(error) {
 
-    document.getElementById("quoteText").textContent = content;
-  } catch (error) {
-    console.error(error);
+        console.error(error);
 
-    document.getElementById("quoteText").textContent =
-      "Unable to load content.";
-  }
+        document.getElementById(
+            "quoteText"
+        ).textContent =
+            "Unable to load content.";
+    }
 }
 
 async function getCurrentLocationWeather() {
 
-    if(!navigator.geolocation){
+    if(
+        !navigator.geolocation
+    ) {
 
         alert(
             "Geolocation not supported."
@@ -234,13 +352,21 @@ async function getCurrentLocationWeather() {
                 ).textContent =
                     data.windSpeed;
 
-                document.getElementById(
-                    "weatherIcon"
-                ).src =
-                    "https:" + data.icon;
+                const weatherIcon =
+    document.getElementById("weatherIcon");
 
-            }
-            catch(error){
+weatherIcon.src =
+    "https:" + data.icon;
+
+weatherIcon.style.display =
+    "block";
+
+                document.getElementById(
+                    "lastUpdated"
+                ).textContent =
+                    data.lastUpdated;
+
+            } catch(error) {
 
                 console.error(error);
 
@@ -248,7 +374,6 @@ async function getCurrentLocationWeather() {
                     "Failed to load location weather."
                 );
             }
-
         },
 
         () => {
@@ -258,4 +383,73 @@ async function getCurrentLocationWeather() {
             );
         }
     );
+}
+
+async function fetchSuggestions() {
+
+    const query =
+        document.getElementById(
+            "cityInput"
+        ).value;
+
+    if(query.length < 2) {
+
+        document.getElementById(
+            "suggestions"
+        ).innerHTML = "";
+
+        return;
+    }
+
+    try {
+
+        const response =
+            await fetch(
+                `/api/suggestions?query=${query}`
+            );
+
+        const cities =
+            await response.json();
+
+        let html = "";
+
+        cities.slice(0,5).forEach(
+            city => {
+
+            html += `
+                <div
+                    class="suggestion-item"
+                    onclick="selectCity('${city.name}')">
+
+                    ${city.name},
+                    ${city.region},
+                    ${city.country}
+
+                </div>
+            `;
+        });
+
+        document.getElementById(
+            "suggestions"
+        ).innerHTML =
+            html;
+
+    }
+    catch(error) {
+
+        console.error(error);
+    }
+}
+
+function selectCity(city) {
+
+    document.getElementById(
+        "cityInput"
+    ).value = city;
+
+    document.getElementById(
+        "suggestions"
+    ).innerHTML = "";
+
+    getWeather();
 }

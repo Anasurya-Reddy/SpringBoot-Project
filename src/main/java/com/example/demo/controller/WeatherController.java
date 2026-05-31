@@ -59,52 +59,70 @@ public class WeatherController {
                                 "isDay",
                                 current.get("is_day"));
 
+                result.put(
+                                "lastUpdated",
+                                current.get("last_updated"));
+
                 return result;
         }
 
         @GetMapping("/api/weather/location")
-public Map<String, Object> getWeatherByLocation(
-        @RequestParam double lat,
-        @RequestParam double lon) {
+        public Map<String, Object> getWeatherByLocation(
+                        @RequestParam double lat,
+                        @RequestParam double lon) {
 
-    Map<String, Object> apiResponse =
-            weatherService.getWeather(
-                    lat + "," + lon
-            );
+                Map<String, Object> apiResponse = weatherService.getWeather(
+                                lat + "," + lon);
 
-    Map<String, Object> result =
-            new HashMap<>();
+                Map<String, Object> result = new HashMap<>();
 
-    Map<String, Object> location =
-            (Map<String, Object>)
-                    apiResponse.get("location");
+                Map<String, Object> location = (Map<String, Object>) apiResponse.get("location");
 
-    Map<String, Object> current =
-            (Map<String, Object>)
-                    apiResponse.get("current");
+                Map<String, Object> current = (Map<String, Object>) apiResponse.get("current");
 
-    Map<String, Object> condition =
-            (Map<String, Object>)
-                    current.get("condition");
+                Map<String, Object> condition = (Map<String, Object>) current.get("condition");
 
-    result.put("city",
-            location.get("name"));
+                result.put("city",
+                                location.get("name"));
 
-    result.put("temperature",
-            current.get("temp_c") + "°C");
+                result.put("temperature",
+                                current.get("temp_c") + "°C");
 
-    result.put("humidity",
-            current.get("humidity") + "%");
+                result.put("humidity",
+                                current.get("humidity") + "%");
 
-    result.put("windSpeed",
-            current.get("wind_kph") + " km/h");
+                result.put("windSpeed",
+                                current.get("wind_kph") + " km/h");
 
-    result.put("condition",
-            condition.get("text"));
+                result.put("condition",
+                                condition.get("text"));
 
-    result.put("icon",
-            condition.get("icon"));
+                result.put("icon",
+                                condition.get("icon"));
 
-    return result;
+                result.put(
+                                "condition",
+                                condition.get("text"));
+
+                result.put(
+                                "icon",
+                                condition.get("icon"));
+
+                return result;
+        }
+
+        @GetMapping("/api/forecast")
+        public Map<String, Object> getForecast(
+                        @RequestParam String city) {
+
+                return weatherService.getForecast(city);
+        }
+
+        @GetMapping("/api/suggestions")
+public Object getSuggestions(
+        @RequestParam String query) {
+
+    return weatherService
+            .getSuggestions(query);
 }
 }
